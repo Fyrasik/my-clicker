@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Мой онлайн кликер</title>
+    <style>
+        body { 
+            text-align: center; 
+            font-family: Arial; 
+            margin-top: 100px;
+            background-color: #f0f8ff;
+        }
+        h1 { color: #333; }
+        .counter { 
+            font-size: 48px; 
+            color: #2c3e50;
+            margin: 30px 0;
+        }
+        button { 
+            font-size: 20px; 
+            padding: 15px 30px; 
+            margin: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .reset {
+            background-color: #f44336;
+        }
+        .reset:hover {
+            background-color: #da190b;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎮 Мой онлайн кликер</h1>
+    <div class="counter">Кликов: <span id="counter">0</span></div>
+    <button onclick="clickCounter()">🔥 Кликни меня!</button>
+    <button onclick="resetCounter()" class="reset">🔄 Сбросить</button>
+
+    <script>
+        let count = 0;
+        
+        function clickCounter() {
+            count++;
+            document.getElementById('counter').textContent = count;
+        }
+        
+        function resetCounter() {
+            if (confirm('Точно сбросить счетчик?')) {
+                count = 0;
+                document.getElementById('counter').textContent = count;
+            }
+        }
+    </script>
+</body>
+</html>
